@@ -71,8 +71,8 @@ uv pip install -r requirements.txt
 # 5. 克隆官方仓库到 sadtalker/ 子目录
 git clone https://github.com/OpenTalker/SadTalker.git sadtalker
 
-# 6. 下载预训练权重（见官方 README；国内可用 hf-mirror.com/vinthony/SadTalker）
-#    放到 sadtalker/checkpoints/
+# 6. 下载预训练权重：官方权重由作者发布在 HuggingFace 的 vinthony/SadTalker
+#    国内网络可走镜像 hf-mirror.com/vinthony/SadTalker，放到 sadtalker/checkpoints/
 
 # 7. 跑官方 demo
 cd sadtalker
@@ -95,7 +95,7 @@ sadtalker-accel/
 └── .gitignore
 ```
 
-> **说明**：本仓库只包含我编写的加速脚本、基准数据与结果。官方 SadTalker 源码不在仓库内——请按上面步骤从官方仓库克隆并下载权重。
+> **说明**：本仓库只包含我编写的加速脚本、基准数据与结果。官方 SadTalker 源码（约 3GB，含模型权重）不在仓库内——请按上面步骤从官方仓库克隆并下载权重。这样既避免仓库过大，也保证代码来源清晰。
 
 ## 复现踩坑记录（新环境适配）
 
@@ -118,4 +118,10 @@ SadTalker 发布于 2022 年（torch 1.x 时代），在 **torch 2.5.1 + numpy 1
 
 ## 致谢
 
-本项目基于 [SadTalker](https://github.com/OpenTalker/SadTalker)（CVPR 2023）。
+本项目基于 **SadTalker: Learning Realistic 3D Motion Coefficients for Stylized Audio-Driven Single Image Talking Face Animation**（CVPR 2023）。
+
+作者：Wenxuan Zhang\*, Xiaodong Cun\*, Xuan Wang, Yong Zhang, Xi Shen, Yu Guo, Ying Shan, Fei Wang（\* 共同一作）。
+
+感谢作者团队开源代码与预训练权重——权重发布于其 HuggingFace 仓库 [vinthony/SadTalker](https://huggingface.co/vinthony/SadTalker)。
+
+文中 3DMM 解耦、ExpNet、PoseVAE 与 3D-aware face render 等设计与实现均归功于原作者；本项目在此基础上只调整了**推理精度与执行路径**（FP16 类型迁移、`torch.inference_mode`、新环境兼容性修复），未改动模型结构与训练流程。
