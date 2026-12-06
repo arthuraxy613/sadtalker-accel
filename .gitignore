@@ -1,0 +1,10 @@
+.venv/
+sadtalker/checkpoints/
+sadtalker/gfpgan/weights/
+tools/
+__pycache__/
+*.py[cod]
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
