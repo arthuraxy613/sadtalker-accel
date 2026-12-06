@@ -89,7 +89,7 @@ sadtalker-accel/
 └── .gitignore
 ```
 
-> **说明**：本仓库只包含我编写的加速脚本、基准数据与结果。官方 SadTalker 源码（约 3GB，含模型权重）不在仓库内——请按上面「复现 baseline」的步骤从官方仓库克隆，并按官方 README 下载权重。这样既避免仓库过大，也保证代码来源清晰。
+> **说明**：本仓库只包含我编写的加速脚本、基准数据与结果。官方 SadTalker 源码不在仓库内——请按上面「复现 baseline」的步骤从官方仓库克隆，并按官方 README 下载权重。
 
 ## 复现踩坑记录（新环境适配）
 
@@ -106,7 +106,7 @@ SadTalker 发布于 2022 年（torch 1.x 时代），在 **torch 2.5.1 + numpy 1
 | 7 | numpy 1.24+ 拒绝异构数组 | `preprocess.py` 中 `np.array([w0, h0, s, t[0], t[1]])` → 加 `float()` 提取标量 |
 | 8 | 权重/模型自动下载被墙 | 从 `hf-mirror.com/vinthony/SadTalker` 等国内镜像手动下载 |
 
-> 关键权重通道：`hf-mirror.com/vinthony/SadTalker`（寸晓东教授本人的 HuggingFace 仓库）包含全部权重，国内可直连、速度快。
+> 关键权重通道：`hf-mirror.com/vinthony/SadTalker`（寸晓东教授本人的 HuggingFace 仓库）包含全部权重。
 
 ## 作者
 
